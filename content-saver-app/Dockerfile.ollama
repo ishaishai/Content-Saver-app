@@ -1,0 +1,12 @@
+FROM ollama/ollama:latest
+
+# Copy initialization script
+COPY init-ollama.sh /usr/local/bin/init-ollama.sh
+COPY start-ollama.sh /usr/local/bin/start-ollama.sh
+RUN chmod +x /usr/local/bin/init-ollama.sh /usr/local/bin/start-ollama.sh
+
+# Set default model (can be overridden via environment variable)
+ENV OLLAMA_MODEL=llama3.2
+
+# Use shell as entrypoint to run our custom script
+ENTRYPOINT ["/bin/bash", "/usr/local/bin/start-ollama.sh"]
