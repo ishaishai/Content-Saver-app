@@ -9,8 +9,9 @@ import {
   setFilter,
 } from "@/store/slices/contentSlice";
 import { useForm } from "react-hook-form";
-import Card from "../shared/card";
+import Card from "../shared/Card";
 import ContentPreview from "./ContentPreview";
+import TopSearch from "./ContentPreview/Search/TopSearch";
 
 export default function Dashboard() {
   const dispatch = useDispatch();
@@ -44,31 +45,9 @@ export default function Dashboard() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-100 p-5">
-      <ContentPreview/>
+    <div className="col-span-full mt-5 gap-y-5">
+      <ContentPreview />
     </div>
-    // <div className="min-h-screen bg-gray-50">
-    //   {/* Header - Responsive */}
-    //   <header className="bg-white shadow-sm border-b">
-    //     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-    //       <div className="flex justify-between items-center">
-    //         <h1 className="text-xl sm:text-2xl sm:font-medium md:font-bold">Content Saver</h1>
-    //         <div className="flex gap-2 sm:gap-4">
-    //           <button
-    //             onClick={() => setShowModal(true)}
-    //             className="bg-primary text-white px-3 sm:px-6 py-2 rounded-lg text-sm sm:text-base"
-    //           >
-    //             Add content
-    //           </button>
-    //           <button onClick={() => signOut()} className="text-gray-600 hover:text-gray-900">
-    //             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    //               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-    //             </svg>
-    //           </button>
-    //         </div>
-    //       </div>
-    //     </div>
-    //   </header>
 
     //   <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
     //     {/* Search - Responsive */}

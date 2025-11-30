@@ -1,0 +1,29 @@
+.search-container {
+  @apply mt-5;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .search-container {
+    grid-template-columns: repeat(8, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .search-container {
+    grid-template-columns: repeat(12, 1fr);
+    gap: 32px;
+  }
+}
+
+.search-actions {
+  @apply hidden lg:grid grid-cols-1 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 md:col-start-4 xl:col-start-6 gap-4 md:gap-x-6 xl:gap-x-8 col-span-4 lg:col-span-5 xl:col-span-6;
+  
+  /* Show on mobile when button is clicked */
+  &.mobile-open {
+    @apply grid;
+  }
+}

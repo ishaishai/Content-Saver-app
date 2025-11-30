@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-gray-50 text-gray-900;
+}
+
+/* Mobile first (default) */
+.container {
+  width: 100%;
+  max-width: 1680px;
+  margin: 0 auto;
+  display: grid;
+  padding: 0 16px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+/* Tablet (768px and up) */
+@media (min-width: 768px) {
+  .container {
+    padding: 0 40px;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 24px;
+  }
+}
+
+/* Desktop (1280px and up) */
+@media (min-width: 1280px) {
+  .container {
+    padding: 0 80px;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 32px;
+  }
+}
+
+select option[value=""] {
+  display: none;
+}
+
+svg {
+  transition: transform 0.8s ease;
+  &.rotate-180 {
+    transform: rotate(-180deg);
+  }
+}
