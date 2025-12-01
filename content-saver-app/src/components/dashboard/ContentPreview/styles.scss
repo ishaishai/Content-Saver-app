@@ -1,0 +1,34 @@
+.content-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .content-container {
+    grid-template-columns: repeat(8, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .content-container {
+    grid-template-columns: repeat(12, 1fr);
+    gap: 32px;
+  }
+}
+
+.logo {
+  @apply col-span-2 pl-3 text-xl sm:text-2xl sm:font-medium md:font-bold md:col-span-3;
+}
+
+.header-box {
+  @apply col-start-4 col-span-1 md:col-start-7 xl:col-start-8 xl:col-start-11 md:col-span-2 xl:col-start-11 flex lg:-ml-6 justify-end md:gap-2 pr-2;
+}
+
+.swiper-container {
+  @apply grid grid-cols-4 mt-6;
+  & .swiper {
+    @apply col-span-4;
+  }
+}
