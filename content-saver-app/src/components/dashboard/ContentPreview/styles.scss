@@ -23,5 +23,12 @@
 }
 
 .header-box {
-  @apply col-start-4 col-span-1 md:col-start-7 xl:col-start-8 xl:col-start-11 md:col-span-2 xl:col-start-11 flex lg:-ml-6 justify-end md:gap-2 pr-2 ;
+  @apply col-start-4 col-span-1 md:col-start-7 xl:col-start-8 xl:col-start-11 md:col-span-2 xl:col-start-11 flex lg:-ml-6 justify-end md:gap-2 pr-2;
+}
+
+.swiper-container {
+  @apply grid grid-cols-4 mt-6;
+  & .swiper {
+    @apply col-span-4;
+  }
 }

@@ -41,7 +41,7 @@ export default function Dropdown(props: InputProps) {
     <div className="relative w-full" ref={dropdownRef}>
       <div
         onClick={() => setIsOpen(!isOpen)}
-        className="border border-gray-100 rounded-md p-2 bg-white cursor-pointer flex justify-between items-center"
+        className="border border-gray-100 rounded-md p-2 bg-white cursor-pointer flex justify-between items-center sm:text-sm"
       >
         <span className={!props.value ? "text-gray-400" : ""}>
           {getDisplayText()}
@@ -50,7 +50,7 @@ export default function Dropdown(props: InputProps) {
       </div>
 
       {isOpen && (
-        <div className="absolute z-10 w-full mt-1 border border-gray-100 rounded-md bg-white shadow-lg max-h-60 overflow-y-auto">
+        <div className="absolute z-10 w-full mt-1 border border-gray-100 rounded-md bg-white shadow-lg max-h-60 overflow-y-auto sm:text-sm">
           {props.options.map((option) => (
             <div
               key={option.value}

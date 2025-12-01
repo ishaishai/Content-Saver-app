@@ -1,0 +1,6 @@
+.swiper {
+  @apply overflow-hidden px-4;
+  & .swiper-wrapper {
+    @apply flex;
+  }
+}

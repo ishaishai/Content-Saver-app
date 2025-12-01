@@ -1,49 +1,8 @@
 "use client";
-import { useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { signOut } from "next-auth/react";
-import {
-  fetchContents,
-  addContent,
-  deleteContent,
-  setFilter,
-} from "@/store/slices/contentSlice";
-import { useForm } from "react-hook-form";
-import Card from "../shared/Card";
+
 import ContentPreview from "./ContentPreview";
-import TopSearch from "./ContentPreview/Search/TopSearch";
 
 export default function Dashboard() {
-  const dispatch = useDispatch();
-  const { items, loading, filters } = useSelector(
-    (state: any) => state.content
-  );
-  const [showModal, setShowModal] = useState(false);
-  const { register, handleSubmit, reset } = useForm();
-
-  useEffect(() => {
-    dispatch(fetchContents(filters) as any);
-  }, [filters, dispatch]);
-
-  const onAddContent = async (data: any) => {
-    await dispatch(addContent(data.url) as any);
-    setShowModal(false);
-    reset();
-  };
-
-  const handleDelete = (id: number) => {
-    if (confirm("Delete this content?")) dispatch(deleteContent(id) as any);
-  };
-
-  const categories = [
-    "all",
-    "fitness",
-    "recipes",
-    "restaurants",
-    "travel",
-    "style",
-  ];
-
   return (
     <div className="col-span-full mt-5 gap-y-5">
       <ContentPreview />
