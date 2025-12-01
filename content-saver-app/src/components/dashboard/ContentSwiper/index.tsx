@@ -1,12 +1,13 @@
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Grid, Pagination } from "swiper/modules";
 import "./styles.scss";
-import { useDispatch, useSelector } from "react-redux";
 import { deleteContent } from "@/store/slices/contentSlice";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import TrashIcon from "@/assets/icons/Trash";
 
 export default function ContentSwiper() {
-  const dispatch = useDispatch();
-  const { items, loading, filters } = useSelector(
+  const dispatch = useAppDispatch();
+  const { items, loading, filters } = useAppSelector(
     (state: any) => state.content
   );
 
@@ -28,16 +29,14 @@ export default function ContentSwiper() {
           slidesPerView: 4,
         },
       }}
-      onSlideChange={() => console.log("slide change")}
-      onSwiper={(swiper) => console.log(swiper)}
     >
       {items.map((item) => (
         <SwiperSlide key={item.id}>
           <div
             key={item.id}
-            className="bg-white rounded-lg shadow overflow-hidden max-w-32 sm:max-w-40 md:max-w-48 lg:max-w-56 xl:max-w-64"
+            className="bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow overflow-hidden max-w-32 sm:max-w-40 md:max-w-48 lg:max-w-56 xl:max-w-64 border border-ocean-100"
           >
-            <div className="aspect-square bg-gray-200">
+            <div className="aspect-square bg-gradient-to-br from-ocean-100 to-lavender-100">
               {item.thumbnail && (
                 <img
                   src={item.thumbnail}
@@ -47,20 +46,20 @@ export default function ContentSwiper() {
               )}
             </div>
             <div className="flex flex-col p-4">
-              <div className="text-sm font-semibold mb-2 line-clamp-1">
+              <div className="text-sm font-semibold mb-2 line-clamp-1 text-gray-800">
                 {item.title}
               </div>
-              <div className="flex justify-between">
+              <div className="flex justify-between items-center">
                 {item.category && (
-                  <span className="inline-block px-3 py-1 bg-gray-100 text-xs rounded-full w-fit">
+                  <span className="inline-block px-3 py-1 bg-gradient-to-r from-forest-100 to-forest-200 text-forest-700 text-xs rounded-full w-fit font-medium">
                     {item.category.name}
                   </span>
                 )}
                 <button
                   onClick={() => handleDelete(item.id)}
-                  className="text-red-500 text-sm hover:text-red-300"
+                  className="text-coral-500 text-sm hover:text-coral-700 transition-colors p-1"
                 >
-                  Delete
+                  <TrashIcon/>
                 </button>
               </div>
             </div>

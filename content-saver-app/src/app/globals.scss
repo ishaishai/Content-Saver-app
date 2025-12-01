@@ -3,10 +3,9 @@
 @tailwind utilities;
 
 body {
-  @apply bg-gray-50 text-gray-900;
+  @apply bg-gradient-to-br from-ocean-50 via-gray-50 to-lavender-50 text-gray-900 min-h-screen;
 }
 
-/* Mobile first (default) */
 .container {
   width: 100%;
   max-width: 1680px;
@@ -17,7 +16,6 @@ body {
   gap: 16px;
 }
 
-/* Tablet (768px and up) */
 @media (min-width: 768px) {
   .container {
     padding: 0 40px;
@@ -26,7 +24,6 @@ body {
   }
 }
 
-/* Desktop (1280px and up) */
 @media (min-width: 1280px) {
   .container {
     padding: 0 80px;
@@ -43,5 +40,12 @@ svg {
   transition: transform 0.8s ease;
   &.rotate-180 {
     transform: rotate(-180deg);
+  }
+}
+
+.trash-icon {
+  transition: fill 0.2s ease;
+  &:hover {
+    fill: #ef4444 !important; 
   }
 }

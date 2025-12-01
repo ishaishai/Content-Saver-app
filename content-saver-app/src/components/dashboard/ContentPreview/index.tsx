@@ -6,16 +6,15 @@ import TopSearch from "./Search/TopSearch";
 import { useForm } from "react-hook-form";
 import { useEffect, useState } from "react";
 import { addContent, fetchContents } from "@/store/slices/contentSlice";
-import { useDispatch, useSelector } from "react-redux";
 import ContentSwiper from "../ContentSwiper";
 import Card from "@/components/shared/card";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
 
 export default function ContentPreview(props) {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const [showModal, setShowModal] = useState(false);
   const { register, handleSubmit, reset } = useForm();
-  const { filters } = useSelector((state: any) => state.content);
-  console.log("🚀 ~ ContentPreview ~ filters:", filters)
+  const { filters } = useAppSelector((state: any) => state.content);
 
   const onAddContent = async (data: any) => {
     await dispatch(addContent(data.url) as any);
@@ -23,57 +22,57 @@ export default function ContentPreview(props) {
     reset();
   };
 
-  useEffect(() => {
+  const handleFilterChange = (filters: any) => {
     dispatch(fetchContents(filters) as any);
-  }, [filters, dispatch]);
+  };
 
   return (
     <Card>
       <div className="content-container">
-        <h1 className="logo">Content Saver</h1>
+        <h1 className="logo bg-gradient-to-r from-ocean-600 to-lavender-600 bg-clip-text text-transparent">Content Saver</h1>
         <div className="header-box">
           <button
             onClick={() => setShowModal(true)}
-            className="h-min bg-blue-400 text-white px-2 py-2 rounded-lg text-md hidden md:flex"
+            className="h-min bg-gradient-to-r from-ocean-500 to-lavender-500 hover:from-ocean-600 hover:to-lavender-600 text-white px-4 py-2 rounded-lg text-md hidden md:flex transition-all shadow-md"
           >
             Add content
           </button>
           <button
             onClick={() => signOut()}
-            className="text-gray-600 hover:text-gray-900 bg-gray-100 w-8 h-8 flex items-center justify-center rounded-full self-center"
+            className="text-ocean-600 hover:text-ocean-800 bg-ocean-100 hover:bg-ocean-200 w-8 h-8 flex items-center justify-center rounded-full self-center transition-colors"
           >
             <ProfileIcon />
           </button>
         </div>
       </div>
-      <hr className="w-[95%] mx-auto px-2 mt-3 opacity-50" />
-      <TopSearch />
+      <hr className="w-[95%] mx-auto px-2 mt-3 opacity-50 border-ocean-200" />
+      <TopSearch onFilterChange={handleFilterChange} />
       <div className="swiper-container">
         <ContentSwiper />
       </div>
       {showModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-lg p-6 w-full max-w-md">
-            <h2 className="text-xl font-bold mb-4">Add Content</h2>
+          <div className="bg-white rounded-lg p-6 w-full max-w-md shadow-2xl border border-ocean-200">
+            <h2 className="text-xl font-bold mb-4 text-ocean-700">Add Content</h2>
             <form onSubmit={handleSubmit(onAddContent)} className="space-y-4">
               <input
                 {...register("url")}
                 type="url"
                 placeholder="https://instagram.com/p/..."
-                className="w-full px-4 py-2 border rounded-lg"
+                className="w-full px-4 py-2 border border-ocean-200 rounded-lg focus:ring-ocean-500 focus:border-ocean-500"
                 required
               />
               <div className="flex gap-2">
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="flex-1 px-4 py-2 border rounded-lg"
+                  className="flex-1 px-4 py-2 border border-ocean-300 rounded-lg hover:bg-ocean-50 transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 px-4 py-2 bg-primary text-white rounded-lg"
+                  className="flex-1 px-4 py-2 bg-gradient-to-r from-ocean-500 to-lavender-500 hover:from-ocean-600 hover:to-lavender-600 text-white rounded-lg transition-all"
                 >
                   Save
                 </button>

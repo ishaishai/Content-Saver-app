@@ -1,4 +1,4 @@
-import CalenderIcon from "@/assets/icons/calender";
+import CalenderIcon from "@/assets/icons/Calender";
 import { useState, useRef, useEffect } from "react";
 
 type DateRangeProps = {
@@ -67,24 +67,24 @@ export default function DateRangePicker(props: DateRangeProps) {
     <div className="relative w-full" ref={dropdownRef}>
       <div
         onClick={() => setIsOpen(!isOpen)}
-        className="border border-gray-100 rounded-md p-2 bg-white cursor-pointer flex justify-between items-center"
+        className="border border-sunset-200 rounded-md p-2 bg-white cursor-pointer flex justify-between items-center hover:border-sunset-400 transition-colors"
       >
         <span
           className={
-            !props.startDate && !props.endDate ? "text-gray-400" : ""
+            !props.startDate && !props.endDate ? "text-gray-400" : "text-gray-700"
           }
         >
           {getDisplayText()}
         </span>
-        <span className="text-gray-500"><CalenderIcon/></span>
+        <span className="text-sunset-500"><CalenderIcon/></span>
       </div>
 
       {/* Dropdown with date inputs */}
       {isOpen && (
-        <div className="absolute z-10 w-full mt-1 border border-gray-300 rounded-md bg-white shadow-lg p-4">
+        <div className="absolute z-10 w-full mt-1 border border-sunset-200 rounded-md bg-white shadow-lg p-4">
           <div className="space-y-3">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-sunset-700 mb-1">
                 Start Date
               </label>
               <input
@@ -92,12 +92,12 @@ export default function DateRangePicker(props: DateRangeProps) {
                 value={tempStartDate}
                 onChange={(e) => setTempStartDate(e.target.value)}
                 max={tempEndDate || undefined}
-                className="w-full border border-gray-300 rounded-md p-2"
+                className="w-full border border-sunset-200 rounded-md p-2 focus:ring-sunset-500 focus:border-sunset-500"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-sunset-700 mb-1">
                 End Date
               </label>
               <input
@@ -105,20 +105,20 @@ export default function DateRangePicker(props: DateRangeProps) {
                 value={tempEndDate}
                 onChange={(e) => setTempEndDate(e.target.value)}
                 min={tempStartDate || undefined}
-                className="w-full border border-gray-300 rounded-md p-2"
+                className="w-full border border-sunset-200 rounded-md p-2 focus:ring-sunset-500 focus:border-sunset-500"
               />
             </div>
 
             <div className="flex gap-2 pt-2">
               <button
                 onClick={handleClear}
-                className="flex-1 px-3 py-2 border border-gray-300 rounded-md hover:bg-gray-50"
+                className="flex-1 px-3 py-2 border border-sunset-300 rounded-md hover:bg-sunset-50 transition-colors"
               >
                 Clear
               </button>
               <button
                 onClick={handleApply}
-                className="flex-1 px-3 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
+                className="flex-1 px-3 py-2 bg-sunset-600 text-white rounded-md hover:bg-sunset-700 transition-colors"
               >
                 Apply
               </button>

@@ -51,27 +51,27 @@ export default function MultiSelect(props: MultiSelectProps) {
     <div className="relative w-full" ref={dropdownRef}>
       <div
         onClick={() => setIsOpen(!isOpen)}
-        className="border border-gray-100 rounded-md p-2 bg-white cursor-pointer flex justify-between items-center sm:text-sm"
+        className="border border-lavender-200 rounded-md p-2 bg-white cursor-pointer flex justify-between items-center sm:text-sm hover:border-lavender-400 transition-colors"
       >
-        <span className={props.value?.length === 0 ? "text-gray-400" : ""}>
+        <span className={props.value?.length === 0 ? "text-gray-400" : "text-gray-700"}>
           {getDisplayText()}
         </span>
-        <span className="text-gray-500">{isOpen ? <ArrowIcon variant="close" /> : <ArrowIcon variant="open"/>}</span>
+        <span className="text-lavender-500">{isOpen ? <ArrowIcon variant="close" /> : <ArrowIcon variant="open"/>}</span>
       </div>
 
       {isOpen && (
-        <div className="absolute z-10 w-full mt-1 border border-gray-100 rounded-md bg-white shadow-lg max-h-60 overflow-y-auto sm:text-sm">
+        <div className="absolute z-10 w-full mt-1 border border-lavender-200 rounded-md bg-white shadow-lg max-h-60 overflow-y-auto sm:text-sm">
           {props.options.map((option) => (
             <label
               key={option.value}
-              className="flex items-center gap-2 p-2 hover:bg-gray-50 cursor-pointer"
+              className="flex items-center gap-2 p-2 hover:bg-lavender-50 cursor-pointer transition-colors"
               onClick={(e) => e.stopPropagation()}
             >
               <input
                 type="checkbox"
                 checked={isSelected(option.value)}
                 onChange={() => toggleOption(option.value)}
-                className="w-4 h-4 cursor-pointer"
+                className="w-4 h-4 cursor-pointer accent-lavender-600"
               />
               <span>{option.label}</span>
             </label>

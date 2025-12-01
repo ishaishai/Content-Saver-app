@@ -1,13 +1,18 @@
 "use client";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import "../styles.scss";
 import SearchIcon from "@/assets/icons/Search";
 import Input from "@/components/shared/Input";
 import Dropdown from "@/components/shared/Dropdown";
 import MultiSelect from "@/components/shared/MultiSelect";
 import DateRangePicker from "@/components/shared/DateRange";
+import { useAppSelector } from "@/store/hooks";
 
-export default function TopSearch(props) {
+interface TopSearchProps {
+  onFilterChange?: (filters: any) => void;
+}
+
+export default function TopSearch({ onFilterChange }: TopSearchProps) {
   const [filters, setFilters] = useState({
     search: null,
     category: null,
@@ -15,11 +20,20 @@ export default function TopSearch(props) {
     dateRange: { start: "", end: "" },
   });
   const [showMobileFilters, setShowMobileFilters] = useState(false);
+  const { categories } = useAppSelector((state) => state.metadata);
 
   const handleFilterChange = (field, value) => {
-    setFilters((prev) => ({ ...prev, [field]: value }));
-    props.onFilterChange?.({ ...filters, [field]: value });
+    const updatedFilters = { ...filters, [field]: value };
+    setFilters(updatedFilters);
+    onFilterChange?.(updatedFilters);
   };
+
+  const categoriesOptions = useMemo(() => {
+    return categories.map((category) => ({
+      label: category.name,
+      value: category.id,
+    }));
+  }, [categories]);
 
   return (
     <div className="search-container">
@@ -43,10 +57,12 @@ export default function TopSearch(props) {
         </button>
       </div>
 
-      <div className={`search-actions ${showMobileFilters ? "mobile-open" : ""}`}>
+      <div
+        className={`search-actions ${showMobileFilters ? "mobile-open" : ""}`}
+      >
         <div className="col-span-full md:col-span-2">
           <Dropdown
-            options={[{ label: "Style", value: 1 }]}
+            options={categoriesOptions}
             placeholder="Category:"
             value={filters.category}
             handleChange={(val) => handleFilterChange("category", val)}
@@ -60,12 +76,12 @@ export default function TopSearch(props) {
             handleChange={(val) => handleFilterChange("tags", val)}
           />
         </div>
-        <div className="col-span-full md:col-span-1 mr-3">
+        <div className="col-span-full md:col-span-2 mr-3">
           <DateRangePicker
             startDate={filters.dateRange.start}
             endDate={filters.dateRange.end}
             handleChange={(start, end) =>
-              setFilters({ ...filters, dateRange: { start, end } })
+              handleFilterChange("dateRange", { start, end })
             }
             placeholder="Date"
           />

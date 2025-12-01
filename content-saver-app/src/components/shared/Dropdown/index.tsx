@@ -41,22 +41,22 @@ export default function Dropdown(props: InputProps) {
     <div className="relative w-full" ref={dropdownRef}>
       <div
         onClick={() => setIsOpen(!isOpen)}
-        className="border border-gray-100 rounded-md p-2 bg-white cursor-pointer flex justify-between items-center sm:text-sm"
+        className="border border-ocean-200 rounded-md p-2 bg-white cursor-pointer flex justify-between items-center sm:text-sm hover:border-ocean-400 transition-colors"
       >
-        <span className={!props.value ? "text-gray-400" : ""}>
+        <span className={!props.value ? "text-gray-400" : "text-gray-700"}>
           {getDisplayText()}
         </span>
-        <span className="text-gray-500">{isOpen ? <ArrowIcon variant="close" /> : <ArrowIcon variant="open"/>}</span>
+        <span className="text-ocean-500">{isOpen ? <ArrowIcon variant="close" /> : <ArrowIcon variant="open"/>}</span>
       </div>
 
       {isOpen && (
-        <div className="absolute z-10 w-full mt-1 border border-gray-100 rounded-md bg-white shadow-lg max-h-60 overflow-y-auto sm:text-sm">
+        <div className="absolute z-10 w-full mt-1 border border-ocean-200 rounded-md bg-white shadow-lg max-h-60 overflow-y-auto sm:text-sm">
           {props.options.map((option) => (
             <div
               key={option.value}
               onClick={() => handleSelect(option.value)}
-              className={`p-2 hover:bg-gray-50 cursor-pointer ${
-                props.value === option.value ? "bg-blue-50 text-blue-600" : ""
+              className={`p-2 hover:bg-ocean-50 cursor-pointer transition-colors ${
+                props.value === option.value ? "bg-ocean-100 text-ocean-700 font-medium" : ""
               }`}
             >
               {option.label}

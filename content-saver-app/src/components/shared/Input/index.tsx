@@ -10,7 +10,7 @@ export default function Input(props: InputProps) {
   return (
     <div className="w-full relative">
       {props.icon ? (
-        <span className="absolute inset-y-0 left-2 flex items-center pl-3">
+        <span className="absolute inset-y-0 left-2 flex items-center pl-3 text-ocean-400">
           {props.icon}
         </span>
       ) : (
@@ -21,7 +21,7 @@ export default function Input(props: InputProps) {
         placeholder={props.placeholder}
         value={props.value ?? ''}
         onChange={(e) => props.handleChange(e.target.value)}
-        className="block w-full pl-10 pr-3 py-2 border border-gray-100 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+        className="block w-full pl-10 pr-3 py-2 border border-ocean-200 rounded-md shadow-sm focus:ring-ocean-500 focus:border-ocean-500 hover:border-ocean-300 transition-colors sm:text-sm"
       />
     </div>
   );
